@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Broad Street Bar | Philadelphia, PA</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #004C54;
+  --green-light: #00B5A3;
+  --black: #0D0D0D;
+  --black-2: #1A1A1A;
+  --black-3: #252525;
+  --white: #F5F0EB;
+  --muted: #9A8F85;
+  --gold: #C9923A;
+}
+body { background: var(--black); color: var(--white); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: rgba(13,13,13,0.97); border-bottom: 1px solid #2a2a2a; position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 20px; font-weight: 600; color: var(--white); }
+.logo span { color: var(--green-light); }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+.nav-right { display: flex; gap: 10px; align-items: center; }
+.nav-social { display: flex; gap: 12px; }
+.nav-social a { color: var(--muted); font-size: 15px; text-decoration: none; }
+.nav-cta { background: var(--green-light); color: #fff; border: none; padding: 9px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ticker { background: var(--green); padding: 9px 0; overflow: hidden; white-space: nowrap; }
+.ticker-inner { display: inline-block; animation: ticker 24s linear infinite; }
+.ticker span { font-size: 12px; font-weight: 600; color: #fff; margin: 0 36px; letter-spacing: 0.5px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero { position: relative; height: 580px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; animation: slowzoom 12s ease-in-out infinite alternate; transform-origin: center center; }
+@keyframes slowzoom { 0% { transform: scale(1); } 100% { transform: scale(1.12); } }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(13,13,13,0.35) 0%, rgba(13,13,13,0.82) 100%); }
+.hero-content { position: relative; z-index: 2; padding: 0 32px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; background: rgba(0,181,163,0.2); color: var(--green-light); border-radius: 999px; padding: 5px 16px; margin-bottom: 20px; border: 1px solid rgba(0,181,163,0.35); font-weight: 600; letter-spacing: 0.5px; }
+.hero h1 { font-size: 56px; font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -2px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.6); animation: fadein 1.2s ease forwards; }
+.hero h1 span { color: var(--green-light); }
+.hero p { font-size: 17px; color: rgba(245,240,235,0.85); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; animation: fadein 1.5s ease forwards; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; animation: fadein 1.8s ease forwards; }
+@keyframes fadein { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.btn-primary { background: var(--green-light); color: #fff; border: none; padding: 14px 28px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 14px 28px; border-radius: 6px; font-size: 14px; cursor: pointer; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--black-3); border-bottom: 1px solid #2a2a2a; }
+.stat { padding: 24px 16px; text-align: center; border-right: 1px solid #2a2a2a; }
+.stat:last-child { border-right: none; }
+.stat-num { font-size: 28px; font-weight: 700; color: var(--green-light); letter-spacing: -1px; }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.section { padding: 52px 32px; border-bottom: 1px solid #2a2a2a; }
+.section-dark { background: var(--black-2); }
+.section-tag { font-size: 11px; font-weight: 600; color: var(--green-light); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+.section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; letter-spacing: -1px; color: var(--white); }
+.atm-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; height: 300px; }
+.atm-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+.atm-col { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+.game { background: var(--black-3); border: 1px solid #2a2a2a; border-radius: 10px; padding: 16px; }
+.game.featured { border-color: var(--green-light); }
+.game-time { font-size: 11px; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.live { background: #8B0000; color: #fff; font-size: 9px; border-radius: 999px; padding: 2px 7px; font-weight: 700; }
+.game-teams { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.game-league { font-size: 11px; color: var(--muted); }
+.game-screen { font-size: 11px; color: var(--green-light); margin-top: 6px; }
+.specials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.special { background: var(--black-3); border: 1px solid #2a2a2a; border-radius: 10px; padding: 20px; }
+.special-day { font-size: 13px; font-weight: 600; color: var(--green-light); margin-bottom: 8px; }
+.special-title { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+.special-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.menu-item { background: var(--black-3); border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden; }
+.menu-photo { width: 100%; height: 150px; object-fit: cover; display: block; }
+.menu-body { padding: 14px; }
+.menu-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.menu-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+.menu-price { font-size: 16px; font-weight: 700; color: var(--green-light); }
+.events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.event { background: var(--black-3); border: 1px solid #2a2a2a; border-radius: 10px; padding: 20px; display: flex; gap: 16px; }
+.event-date { background: var(--green); color: #fff; border-radius: 8px; padding: 8px 12px; text-align: center; min-width: 52px; }
+.event-month { font-size: 10px; font-weight: 600; letter-spacing: 1px; }
+.event-day { font-size: 24px; font-weight: 700; line-height: 1; }
+.event-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.event-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.review { background: var(--black-3); border: 1px solid #2a2a2a; border-radius: 10px; padding: 20px; }
+.review-stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+.review-text { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; }
+.review-name { font-size: 13px; font-weight: 600; color: var(--white); }
+.review-source { font-size: 11px; color: var(--muted); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-item { display: flex; align-items: flex-start; gap: 12px; }
+.contact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.contact-val { font-size: 14px; color: var(--white); }
+.social-row { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.social-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; background: var(--black-3); border: 1px solid #2a2a2a; border-radius: 999px; padding: 7px 14px; color: var(--muted); text-decoration: none; }
+.hours-list { display: flex; flex-direction: column; gap: 10px; }
+.hours-row { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #2a2a2a; font-size: 13px; }
+.hours-row:last-child { border-bottom: none; }
+.hours-day { color: var(--muted); }
+.hours-time { color: var(--white); }
+footer { padding: 36px 32px; text-align: center; border-top: 1px solid #2a2a2a; background: var(--black); }
+.footer-logo { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.footer-logo span { color: var(--green-light); }
+footer p { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.footer-social { display: flex; gap: 16px; justify-content: center; margin-bottom: 16px; }
+.footer-social a { font-size: 12px; color: var(--muted); text-decoration: none; }
+@media (max-width: 600px) {
+  nav { padding: 14px 16px; }
+  .nav-links { display: none; }
+  .hero h1 { font-size: 36px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .atm-grid { grid-template-columns: 1fr; height: auto; }
+  .atm-col { display: none; }
+  .section { padding: 36px 16px; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Broad Street <span>Bar</span></div>
+  <div class="nav-links">
+    <a href="#games">Games</a>
+    <a href="#menu">Menu</a>
+    <a href="#events">Events</a>
+    <a href="#hours">Hours</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-social">
+      <a href="#">📸</a>
+      <a href="#">👍</a>
+      <a href="#">⭐</a>
+    </div>
+    <button class="nav-cta">Reserve a Table</button>
+  </div>
+</nav>
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🦅 FLY EAGLES FLY</span>
+    <span>⚾ PHILLIES PLAYOFF BASEBALL · WATCH PARTY EVERY GAME</span>
+    <span>🍺 HAPPY HOUR MON–FRI 3–6PM</span>
+    <span>🏀 SIXERS SEASON · ALL GAMES LIVE</span>
+    <span>🦅 FLY EAGLES FLY</span>
+    <span>⚾ PHILLIES PLAYOFF BASEBALL · WATCH PARTY EVERY GAME</span>
+    <span>🍺 HAPPY HOUR MON–FRI 3–6PM</span>
+    <span>🏀 SIXERS SEASON · ALL GAMES LIVE</span>
+  </div>
+</div>
+<div class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1546622891-02c72c1537b6?w=1400&q=80" alt="Inside Broad Street Bar" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="badge">📍 South Philly's Home for Sports</div>
+    <h1>Broad Street<br><span>Bar</span></h1>
+    <p>Philadelphia's premier sports bar. Where Eagles fans, Phillies die-hards, and Sixers faithful come together.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Reserve a Table</button>
+      <button class="btn-secondary">View Menu</button>
+    </div>
+  </div>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-num">70+</div><div class="stat-label">HDTVs</div></div>
+  <div class="stat"><div class="stat-num">50</div><div class="stat-label">Beers on tap</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Google rating</div></div>
+  <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days a week</div></div>
+</div>
+<div class="section section-dark">
+  <div class="section-tag">The vibe</div>
+  <h2>Built for Philly fans</h2>
+  <div class="atm-grid">
+    <img class="atm-img" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=800&q=80" alt="Sports bar crowd" />
+    <div class="atm-col">
+      <img class="atm-img" src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=400&q=80" alt="Beer on tap" />
+      <img class="atm-img" src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=400&q=80" alt="Sports bar TVs" />
+    </div>
+    <div class="atm-col">
+      <img class="atm-img" src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=400&q=80" alt="Bar drinks" />
+      <img class="atm-img" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&q=80" alt="Bar atmosphere" />
+    </div>
+  </div>
+</div>
+<div class="section" id="games">
+  <div class="section-tag">Tonight</div>
+  <h2>What's on the screens</h2>
+  <div class="games-grid">
+    <div class="game featured">
+      <div class="game-time">NOW <span class="live">LIVE</span></div>
+      <div class="game-teams">Eagles vs. Cowboys</div>
+      <div class="game-league">NFL — Sunday Night</div>
+      <div class="game-screen">All screens</div>
+    </div>
+    <div class="game">
+      <div class="game-time">7:00 PM</div>
+      <div class="game-teams">Phillies vs. Mets</div>
+      <div class="game-league">MLB Playoffs</div>
+      <div class="game-screen">Screens 12–20</div>
+    </div>
+    <div class="game">
+      <div class="game-time">7:30 PM</div>
+      <div class="game-teams">Sixers vs. Celtics</div>
+      <div class="game-league">NBA</div>
+      <div class="game-screen">Screens 21–28</div>
+    </div>
+    <div class="game">
+      <div class="game-time">9:00 PM</div>
+      <div class="game-teams">Flyers vs. Penguins</div>
+      <div class="game-league">NHL</div>
+      <div class="game-screen">Screens 29–35</div>
+    </div>
+  </div>
+</div>
+<div class="section section-dark">
+  <div class="section-tag">Deals</div>
+  <h2>Happy hour & specials</h2>
+  <div class="specials-grid">
+    <div class="special"><div class="special-day">Mon – Fri · 3–6 PM</div><div class="special-title">Happy Hour</div><div class="special-desc">$3 drafts, $5 wells, half price apps every weekday.</div></div>
+    <div class="special"><div class="special-day">Every Sunday</div><div class="special-title">Eagles Game Day</div><div class="special-desc">$20 buckets of Bud Light, free wings with every table reservation.</div></div>
+    <div class="special"><div class="special-day">Every Tuesday</div><div class="special-title">Wing Night</div><div class="special-desc">50 cent wings all night long. No limit. No catch.</div></div>
+    <div class="special"><div class="special-day">Every Thursday</div><div class="special-title">Trivia Night</div><div class="special-desc">Sports trivia at 8PM. $200 bar tab for the winning team.</div></div>
+  </div>
+</div>
+<div class="section" id="menu">
+  <div class="section-tag">Fuel up</div>
+  <h2>Fan favorites</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <img class="menu-photo" src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80" alt="Wings" />
+      <div class="menu-body"><div class="menu-name">Broad Street Wings</div><div class="menu-desc">16 wings, your sauce, celery & ranch</div><div class="menu-price">$17</div></div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burger" />
+      <div class="menu-body"><div class="menu-name">The South Philly Smash</div><div class="menu-desc">Double smash, provolone, long hots, special sauce</div><div class="menu-price">$15</div></div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-photo" src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=400&q=80" alt="Nachos" />
+      <div class="menu-body"><div class="menu-name">Loaded Nachos</div><div class="menu-desc">Pulled pork, queso, jalapeños, pico, sour cream</div><div class="menu-price">$16</div></div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-photo" src="https://images.unsplash.com/photo-1436076863939-06870fe779c2?w=400&q=80" alt="Beer" />
+      <div class="menu-body"><div class="menu-name">Game Day Pitcher</div><div class="menu-desc">64oz draft, local Philly craft options available</div><div class="menu-price">$19</div></div>
+    </div>
+  </div>
+</div>
+<div class="section section-dark" id="events">
+  <div class="section-tag">Coming up</div>
+  <h2>Upcoming events</h2>
+  <div class="events-grid">
+    <div class="event">
+      <div class="event-date"><div class="event-month">MAY</div><div class="event-day">25</div></div>
+      <div><div class="event-title">Eagles Draft Watch Party</div><div class="event-detail">Free entry · $3 drafts · Best jersey wins a $100 tab</div></div>
+    </div>
+    <div class="event">
+      <div class="event-date"><div class="event-month">JUN</div><div class="event-day">7</div></div>
+      <div><div class="event-title">Phillies Playoff Watch</div><div class="event-detail">All screens · Wing specials · Doors open at 5PM</div></div>
+    </div>
+    <div class="event">
+      <div class="event-date"><div class="event-month">JUN</div><div class="event-day">14</div></div>
+      <div><div class="event-title">Sports Trivia Championship</div><div class="event-detail">Teams of 4 · $300 bar tab grand prize</div></div>
+    </div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-tag">What people say</div>
+  <h2>Reviews</h2>
+  <div class="reviews-grid">
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Best sports bar in South Philly hands down. TVs everywhere, cold beer, and the wings are unreal. We come here for every Eagles game."</div>
+      <div class="review-author"><div class="review-avatar">MR</div><div><div class="review-name">Mike R.</div><div class="review-source">Google Review</div></div></div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Came in for the Phillies game and stayed for four hours. Great staff, amazing atmosphere. This is our spot now."</div>
+      <div class="review-author"><div class="review-avatar">JT</div><div><div class="review-name">Jess T.</div><div class="review-source">Yelp Review</div></div></div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Happy hour is the real deal — $3 drafts and half price apps. Don't sleep on wing night either."</div>
+      <div class="review-author"><div class="review-avatar">DK</div><div><div class="review-name">Dan K.</div><div class="review-source">Google Review</div></div></div>
+    </div>
+  </div>
+</div>
+<div class="section section-dark" id="hours">
+  <div class="section-tag">Find us</div>
+  <h2>Hours & contact</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div><div class="contact-label">Address</div><div class="contact-val">1642 South Broad St, Philadelphia, PA 19145</div></div>
+      </div>
+      <div class="contact-item">
+        <div><div class="contact-label">Phone</div><div class="contact-val">(215) 555-0193</div></div>
+      </div>
+      <div class="contact-item">
+        <div><div class="contact-label">Email</div><div class="contact-val">hello@broadstreetbar.com</div></div>
+      </div>
+      <div>
+        <div class="contact-label" style="margin-bottom:10px">Follow us</div>
+        <div class="social-row">
+          <a class="social-btn" href="#">📸 Instagram</a>
+          <a class="social-btn" href="#">👍 Facebook</a>
+          <a class="social-btn" href="#">⭐ Yelp</a>
+        </div>
+      </div>
+    </div>
+    <div class="hours-list">
+      <div class="hours-row"><span class="hours-day">Monday – Thursday</span><span class="hours-time">11AM – 12AM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">11AM – 2AM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10AM – 2AM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10AM – 12AM</span></div>
+      <div style="margin-top:16px;"><button class="btn-primary" style="width:100%">Reserve a Table</button></div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">Broad Street <span>Bar</span></div>
+  <div class="footer-social">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">Yelp</a>
+    <a href="#">Google</a>
+  </div>
+  <p>1642 South Broad St · Philadelphia, PA · (215) 555-0193</p>
+  <p style="margin-top:4px;">© 2026 Broad Street Bar · Fly Eagles Fly 🦅</p>
+</footer>
+</body>
+</html>
